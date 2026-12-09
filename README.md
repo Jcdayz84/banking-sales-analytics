@@ -1,6 +1,10 @@
 # Banking Sales Analytics
 
-A SQL Server portfolio project focused on banking transaction activity, customer segmentation, account analysis and data quality. It uses a synthetic retail banking dataset to demonstrate relational modeling, analytical SQL, reconciliation and reproducible reporting.
+An end-to-end Data Analytics and Business Intelligence portfolio project using SQL Server and Power BI.
+
+The project focuses on banking transaction activity, customer segmentation, account analysis, transaction rejection monitoring, and data quality.
+
+It uses a synthetic retail banking dataset to demonstrate relational data modeling, analytical SQL, data validation, Power Query transformations, DAX calculations, and interactive dashboard development.
 
 ## Objectives
 
@@ -14,6 +18,12 @@ A SQL Server portfolio project focused on banking transaction activity, customer
 - Microsoft SQL Server 2025 Developer Edition (17.x)
 - SQL Server Management Studio (SSMS)
 - Transact-SQL (T-SQL): joins, CTEs, conditional aggregation, window functions, `ROW_NUMBER`, `COUNT(DISTINCT)`, null handling and reconciliation queries.
+- Microsoft Power BI Desktop
+- Power Query (M Language)
+- Data Analysis Expressions (DAX)
+- Business Intelligence and interactive reporting
+- Time intelligence: YoY, YTD and MTD
+- KPI design and conditional formatting
 
 ## Dataset
 
@@ -54,8 +64,17 @@ banking-sales-analytics/
 │   ├── 06_temporal_analysis.sql
 │   ├── 07_customer_analysis.sql
 │   └── 08_account_analysis.sql
-└── docs/
-    └── project_findings.md
+├── docs/
+│   ├── project_findings.md
+│   └── power_bi_report.md
+├── power-bi/
+│   └── BankingSalesAnalytics.pbix
+└── screenshots/
+    ├── 01_executive_summary.png
+    ├── 02_temporal_analysis.png
+    ├── 03_temporal_detail.png
+    ├── 04_customers_accounts.png
+    └── 05_rejection_analysis.png
 ```
 
 ## Reproduce the project
@@ -91,3 +110,77 @@ For detailed results, metric definitions and known exceptions, see [Project find
 ## Next steps
 
 Extend the same dataset into a Power BI reporting project and later explore Python-based analysis. These extensions are planned and are not included in the current SQL release.
+
+## Power BI Dashboard
+
+The Power BI report provides five interactive pages
+designed to support banking transaction analysis,
+performance monitoring, and business reporting.
+
+### 1. Executive Summary
+
+Overview of transaction volume, recorded amounts,
+customers, active accounts, approval and rejection
+rates, and transaction distribution.
+
+![Executive Summary](screenshots/01_executive_summary.png)
+
+### 2. Temporal Analysis
+
+Monthly year-over-year comparisons, growth indicators,
+and cumulative transaction trends using equivalent
+reporting periods.
+
+![Temporal Analysis](screenshots/02_temporal_analysis.png)
+
+### 3. Temporal Detail
+
+Detailed monthly and daily tables with year-over-year
+variations, YTD and MTD calculations, and conditional
+formatting.
+
+![Temporal Detail](screenshots/03_temporal_detail.png)
+
+### 4. Customers and Accounts
+
+Customer segmentation, account activity, account status,
+banking products, and customer distribution by branch.
+
+![Customers and Accounts](screenshots/04_customers_accounts.png)
+
+### 5. Rejection Analysis
+
+Transaction rejection rates, rejected amounts,
+rejection reasons, monthly trends, and comparisons
+by customer segment and transaction type.
+
+![Rejection Analysis](screenshots/05_rejection_analysis.png)
+
+## Power BI Key Findings
+
+| Indicator | Result |
+|---|---:|
+| Total transaction records | 29,668 |
+| Total recorded amount | $229,328,735 |
+| Total customers | 1,000 |
+| Active accounts | 1,485 |
+| Approval rate | 94.69% |
+| Rejection rate | 5.31% |
+| Rejected amount | $15,843,600 |
+| Customers with transactions | 95.10% |
+| YoY transaction growth (Jan-Oct) | 0.72% |
+| YoY amount growth (Jan-Oct) | 0.53% |
+
+## Power BI Report and Documentation
+
+- [Download Power BI report (.pbix)](power-bi/BankingSalesAnalytics.pbix?raw=true)
+- [Power BI technical documentation](docs/power_bi_report.md)
+- [SQL analysis and project findings](docs/project_findings.md)
+
+Power BI Desktop is required to open the PBIX file.
+Refreshing the report requires configuring a local
+SQL Server connection to the BankingSalesAnalytics
+database.
+
+All data is synthetic. The report interface is in Spanish,
+while the project documentation is in English.
